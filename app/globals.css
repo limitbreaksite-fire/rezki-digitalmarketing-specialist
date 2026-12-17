@@ -282,17 +282,18 @@ section { position: relative; }
 .process-steps h3 { font-size: 28px; }
 .process-steps p { font-size: 13.5px; color: var(--ink-muted); }
 .process-art { position: relative !important; aspect-ratio: 16 / 10; margin-top: auto; border-radius: 3px; width: 100% !important; height: auto !important; }
-.people-sec { padding-block: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); }
+.people-sec { padding-block: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); overflow-x: clip; }
 .people { --pw: clamp(236px, 24vw, 300px); --pg: 16px; --vis: 3; position: relative; width: fit-content; max-width: 100%; margin-inline: auto; }
-.people-viewport { overflow: hidden; width: calc(var(--vis) * var(--pw) + (var(--vis) - 1) * var(--pg)); max-width: 100%; touch-action: pan-y; user-select: none; cursor: grab; }
+.people-viewport { overflow: visible; width: calc(var(--vis) * var(--pw) + (var(--vis) - 1) * var(--pg)); max-width: 100%; touch-action: pan-y; user-select: none; cursor: grab; }
 .people-viewport:active { cursor: grabbing; }
 .people-track { display: flex; gap: var(--pg); will-change: transform; margin: 0; padding: 0; list-style: none; }
 .people { --pr: 26px; }
 .people[data-corner="square"] { --pr: 0px; }
+/* sebelum JS siap: hanya kartu terlihat yang tampil */
+.person-slot:nth-child(n+4) { opacity: 0; pointer-events: none; }
 .person-slot { flex: 0 0 var(--pw); width: var(--pw); aspect-ratio: 5 / 8; perspective: 1400px; }
 .person { position: relative; width: 100%; height: 100%; cursor: pointer; outline-offset: 4px; border-radius: var(--pr); }
-.person-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.85s cubic-bezier(0.45, 0.05, 0.2, 1); }
-.person.is-flipped .person-inner { transform: rotateY(180deg); }
+.person-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; border-radius: var(--pr); will-change: transform;  }
 .person-face { position: absolute; inset: 0; border-radius: var(--pr); overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid rgba(255, 255, 255, 0.12); background: var(--bg2); }
 .person-front .person-art { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; aspect-ratio: auto; }
 .person-front .art-img { object-fit: cover; object-position: center top; }
@@ -301,8 +302,10 @@ section { position: relative; }
 .person-cap { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 3; display: grid; gap: 4px; }
 .person-cap h3, .person-back-head h3 { font-size: clamp(19px, 1.8vw, 22px); font-weight: 600; line-height: 1.15; color: #fff; letter-spacing: -0.01em; }
 .person-cap span { font-size: 13px; color: #9aa8ff; }
-.person-flip-hint { position: absolute; top: 16px; right: 16px; z-index: 3; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.25); transition: transform 0.4s var(--ease); }
+.person-flip-hint { position: absolute; top: 16px; right: 16px; z-index: 3; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.28); transition: transform 0.4s var(--ease); }
 .person:hover .person-flip-hint { transform: rotate(-45deg); }
+/* sisi yang membelakangi disembunyikan; pergantian depan/belakang dikendalikan Motion di 90° */
+.person-face * { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .person-back { transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 22px 20px; border-color: rgba(120, 130, 255, 0.35);
   background: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 100% 38px, linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 38px 100%, linear-gradient(165deg, #3a41d6 0%, #20228f 52%, #11124a 100%); }
 .person-back-head { display: grid; gap: 4px; } .person-back-head span { font-size: 13px; color: #9aa8ff; }
@@ -392,7 +395,7 @@ section { position: relative; }
   .intro-quote { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); padding: 28px 0 40px; }
   .mindset-items { grid-template-columns: repeat(3, 1fr); }
   .process-steps { grid-template-columns: repeat(2, 1fr); } .process-steps li:nth-child(2) { border-right: 0; } .process-steps li:nth-child(-n+2) { border-bottom: 1px solid var(--line-dark); }
-  .people { --vis: 2; }
+  .people { --vis: 2; } .person-slot:nth-child(n+3) { opacity: 0; pointer-events: none; }
   .post-grid { grid-template-columns: repeat(2, 1fr); }
   .article-grid { grid-template-columns: 1fr; } .toc { position: static; max-height: none; }
 }
@@ -424,7 +427,7 @@ section { position: relative; }
   .process-steps li:last-child { border-bottom: 0; } .process-steps h3 { grid-column: 2; font-size: 22px; } .process-steps p { grid-column: 2; } .p-n { grid-row: 1 / span 2; font-size: 22px; font-family: var(--display); font-weight: 400; }
   .process-art { grid-column: 3; grid-row: 1 / span 3; width: 120px !important; height: 80px !important; aspect-ratio: auto; }
   /* HP: 1 kartu per layar, geser dengan panah/swipe */
-  .people { --pw: min(76vw, 320px); --vis: 1; }
+  .people { --pw: min(76vw, 320px); --vis: 1; } .person-slot:nth-child(n+2) { opacity: 0; pointer-events: none; }
   .people-nav.people-prev { left: 8px; } .people-nav.people-next { right: 8px; }
   .post-grid { grid-template-columns: 1fr; }
   .footer-in { gap: 28px; }
