@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Icon from "./Icon";
 
 const NAV = [
+  { href: "/", label: "HOME" },
   { href: "/work", label: "WORK" },
   { href: "/about", label: "ABOUT" },
   { href: "/articles", label: "ARTICLES" },
@@ -14,7 +15,7 @@ const NAV = [
 export function Logo({ className = "" }) {
   return (
     <Link href="/" className={`logo ${className}`} aria-label="Rezz.studio — beranda">
-      <img src="/brand/logo-mark-white.png" alt="" width="26" height="28" className="logo-mark" />
+      <img src="/brand/logo-mark-white.png" alt="" width="26" height="29" className="logo-mark" />
       <span className="logo-word">REZZ</span>
     </Link>
   );
@@ -43,7 +44,7 @@ export default function Header({ email = "hello@rezz.studio", social = {} }) {
           <Logo />
           <nav className="nav-desktop" aria-label="Utama">
             {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className={pathname?.startsWith(n.href) ? "active" : ""}>{n.label}</Link>
+              <Link key={n.href} href={n.href} className={(n.href === "/" ? pathname === "/" : pathname?.startsWith(n.href)) ? "active" : ""}>{n.label}</Link>
             ))}
           </nav>
           <a className="btn btn-outline btn-sm header-cta" href={`mailto:${email}`}>LET’S TALK <Icon name="arrow" size={14} /></a>
@@ -60,9 +61,9 @@ export default function Header({ email = "hello@rezz.studio", social = {} }) {
               <button className="menu-btn" aria-label="Tutup menu" onClick={() => setOpen(false)}><Icon name="close" size={24} /></button>
             </div>
             <nav className="mm-nav container" aria-label="Menu mobile">
-              {[{ href: "/", label: "HOME" }, ...NAV].map((n, i) => (
+              {NAV.map((n, i) => (
                 <motion.div key={n.href} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.08 + i * 0.07, type: "spring", stiffness: 260, damping: 26 }}>
-                  <Link href={n.href} className="mm-link">{n.label}</Link>
+                  <Link href={n.href} className={`mm-link ${(n.href === "/" ? pathname === "/" : pathname?.startsWith(n.href)) ? "active" : ""}`}><span className="mm-text">{n.label}</span></Link>
                 </motion.div>
               ))}
               <motion.a href={`mailto:${email}`} className="btn btn-accent mm-cta" initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.4 }}>LET’S TALK <Icon name="arrow" size={16} /></motion.a>

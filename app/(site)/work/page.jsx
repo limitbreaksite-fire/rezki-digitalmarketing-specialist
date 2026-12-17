@@ -16,7 +16,7 @@ export default async function WorkPage() {
     mainEntity: { "@type": "ItemList", itemListElement: projects.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.title })) },
   };
   return (
-    <section className="page-top section-light">
+    <section className="page-top section-dark">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="container">
         <div className="section-head stack">

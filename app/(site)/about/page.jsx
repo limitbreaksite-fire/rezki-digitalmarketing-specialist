@@ -1,6 +1,7 @@
 import Art from "@/components/site/Art";
 import Icon from "@/components/site/Icon";
 import People from "@/components/site/People";
+import LoopVideo from "@/components/site/LoopVideo";
 import { ABOUT } from "@/lib/content";
 import { getSettings } from "@/lib/db";
 
@@ -42,15 +43,25 @@ export default async function AboutPage() {
             <span className="kicker"><b>01</b> <span id="story-title">{A.story.kicker}</span></span>
             <p className="section-sub">{A.story.sub}</p>
           </div>
-          <ol className="story-steps">
-            {A.story.steps.map((s, i) => (
-              <li key={s.n} data-reveal data-delay={String(i * 0.07)}>
-                <div className="story-top"><b>{s.n}</b><i data-draw aria-hidden="true" /><Icon name="arrow" size={14} /></div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <Art variant={s.art} className="story-art fill" />
+          <ol className="story-steps" data-corner={settings.story?.corner === "square" ? "square" : "rounded"}>
+            {A.story.steps.map((base, i) => {
+              const o = settings.story?.steps?.[i] || {};
+              const s = { ...base, title: o.title || base.title, text: o.text || base.text, img: o.image || base.img, video: o.video || "" };
+              return (
+              <li key={s.n} className="story-card" data-reveal data-delay={String(i * 0.07)}>
+                <Art variant={s.art} src={s.img} alt="" className="story-art fill">{s.video && <LoopVideo src={s.video} poster={s.img} className="story-video" />}</Art>
+                <div className="story-fade" aria-hidden="true" />
+                <div className="story-body">
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <div className="story-foot">
+                    <span className="story-count">{s.n} / {String(A.story.steps.length).padStart(2, "0")}</span>
+                    <span className="story-pill">Chapter {s.n} <Icon name="arrow" size={16} /></span>
+                  </div>
+                </div>
               </li>
-            ))}
+              );
+            })}
           </ol>
         </div>
       </section>
@@ -80,7 +91,7 @@ export default async function AboutPage() {
             <span className="kicker"><b>03</b> {A.people.kicker}</span>
             <p className="section-sub">{A.people.sub}</p>
           </div>
-          <People items={A.people.items} />
+          <People corner={settings.people?.corner === "square" ? "square" : "rounded"} items={A.people.items.map((b, i) => { const o = settings.people?.items?.[i] || {}; return { id: i, art: b.art, role: o.role || b.role, sub: o.sub || b.sub, bio: o.bio || b.bio || b.quote, image: o.image || "" }; })} />
         </div>
       </section>
 

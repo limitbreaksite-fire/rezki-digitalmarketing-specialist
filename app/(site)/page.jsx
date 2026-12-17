@@ -23,7 +23,7 @@ export default async function HomePage() {
   const [settings, projects] = await Promise.all([getSettings(), listProjects({ status: "published" })]);
   const featured = projects.filter((p) => !p.isPersona && p.featuredOnHome !== false);
   const persona = projects.find((p) => p.isPersona);
-  const slides = [featured[0], featured[1], featured[2], featured[4] || featured[3]].filter(Boolean).map((p) => ({ id: p.id, label: (p.category || p.title).toUpperCase(), art: p.art, thumbnail: p.thumbnail }));
+  const slides = [featured[0], featured[1], featured[2], featured[4] || featured[3]].filter(Boolean).map((p) => ({ id: p.id, label: (p.category || p.title).toUpperCase(), art: p.art, thumbnail: p.thumbnail, video: p.heroVideo || "" }));
   const H = HOME;
 
   const jsonLd = {
@@ -39,10 +39,15 @@ export default async function HomePage() {
     ],
   };
 
+  // Headline per slide: pakai isi dari admin bila ada baris yang valid, kalau tidak pakai bawaan.
+  const headlines = H.hero.headlines.map((d, i) => {
+    const o = settings.heroHeadlines?.[i];
+    return o && o.lines?.length ? { lines: o.lines, words: o.words?.length ? o.words : d.words } : d;
+  });
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Hero slides={slides.length ? slides : [{ id: "x", label: "ENTERTAINMENT", art: "neon" }]} lines={H.hero.lines} outlineFrom={H.hero.outlineFrom} sub={H.hero.sub} meta={H.hero.meta} />
+      <Hero slides={slides.length ? slides : [{ id: "x", label: "ENTERTAINMENT", art: "neon" }]} headlines={headlines} sub={H.hero.sub} meta={H.hero.meta} />
 
       {/* 01 — About the editor */}
       <section className="intro section-dark" id="about-editor">

@@ -7,7 +7,7 @@ export default function Footer({ settings }) {
     <footer className="site-footer">
       <div className="container footer-in">
         <div className="footer-brand">
-          <img src="/brand/logo-full-white.png" alt="Rezz.studio — creativity on the blood, business designers" width="180" height="198" loading="lazy" />
+          <img src="/brand/logo-full-white.png" alt="Rezz.studio — creativity on the blood, business designers" width="130" height="141" loading="lazy" />
           <p>{settings.tagline}<br />Based in {settings.location} · Available for Remote Work</p>
         </div>
         <nav className="footer-links" aria-label="Footer">

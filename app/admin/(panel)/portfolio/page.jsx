@@ -9,7 +9,7 @@ import { api } from "@/lib/api";
 import { parseVideo } from "@/lib/video";
 
 const ARTS = [["neon", "Neon / Entertainment"], ["motion", "Motion / Sport"], ["temple", "Cinematic / Sunset"], ["drama", "Dramatic"], ["fun", "Fun / Lifestyle"], ["travel", "Travel"], ["persona", "Persona / Hospitality"]];
-const blank = { title: "", category: "", subtitle: "", description: "", videoUrl: "", thumbnail: "", art: "neon", tags: [], status: "draft", featuredOnHome: true, isPersona: false, order: 99 };
+const blank = { title: "", category: "", subtitle: "", description: "", videoUrl: "", thumbnail: "", heroVideo: "", art: "neon", tags: [], status: "draft", featuredOnHome: true, isPersona: false, order: 99 };
 
 function ProjectForm({ initial, onClose, onSaved }) {
   const toast = useToast();
@@ -46,6 +46,7 @@ function ProjectForm({ initial, onClose, onSaved }) {
           <small className="hint">{p.videoUrl ? (ev ? `✓ Terdeteksi: ${ev.type}` : "⚠ URL tidak dikenali (pakai YouTube, Vimeo, atau file .mp4)") : "Tempel link video, atau unggah MP4 di bawah."}</small>
           <ImageField type="video" value={p.videoUrl?.startsWith("/uploads/") ? p.videoUrl : ""} onChange={(u) => set("videoUrl")(u)} />
         </div>
+        <div className="span2"><ImageField type="video" label="Video looping untuk Hero slider (opsional)" value={p.heroVideo || ""} onChange={set("heroVideo")} hint="MP4/WEBM tanpa suara, ±15 detik, 1080p, di bawah 10MB. Diputar looping sebagai background hero saat slide ini aktif. Thumbnail di bawah dipakai sebagai poster saat video dimuat." /></div>
         <div className="span2"><ImageField label="Thumbnail" value={p.thumbnail} onChange={set("thumbnail")} hint="Rasio 16:10 disarankan. Jika kosong, dipakai thumbnail YouTube atau visual gradient." /></div>
         <div className="field"><label htmlFor="pa">Visual cadangan</label><select id="pa" value={p.art} onChange={(e) => set("art")(e.target.value)}>{ARTS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></div>
         <div className="field"><label htmlFor="po">Urutan</label><input id="po" type="number" min="1" value={p.order} onChange={(e) => set("order")(e.target.value)} /></div>
