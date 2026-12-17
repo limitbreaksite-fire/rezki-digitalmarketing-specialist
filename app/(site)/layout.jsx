@@ -2,6 +2,7 @@ import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import SiteEffects from "@/components/site/SiteEffects";
 import Track from "@/components/site/Track";
+import LeadWidget from "@/components/site/LeadWidget";
 import { getSettings } from "@/lib/db";
 
 export default async function SiteLayout({ children }) {
@@ -14,6 +15,7 @@ export default async function SiteLayout({ children }) {
       <Footer settings={settings} />
       <SiteEffects />
       <Track />
+      <LeadWidget whatsapp={settings.whatsapp || "6288271839200"} />
     </>
   );
 }

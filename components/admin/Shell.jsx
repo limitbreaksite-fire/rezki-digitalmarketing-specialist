@@ -11,10 +11,11 @@ const NAV = [
   { href: "/admin", label: "Dashboard", icon: "dashboard", exact: true },
   { href: "/admin/portfolio", label: "Portfolio", icon: "portfolio" },
   { href: "/admin/articles", label: "Articles", icon: "articles", sub: [{ href: "/admin/articles", label: "All Articles", exact: true }, { href: "/admin/articles/new", label: "Add New" }] },
+  { href: "/admin/leads", label: "Lead Analytics", icon: "users", sub: [{ href: "/admin/leads", label: "Analytics", exact: true }, { href: "/admin/leads/data", label: "Data Leads" }] },
   { href: "/admin/media", label: "Media Library", icon: "media" },
   { href: "/admin/settings", label: "Settings", icon: "settings" },
 ];
-const BOTTOM = [NAV[0], NAV[1], NAV[2], NAV[3]];
+const BOTTOM = [NAV[0], NAV[1], NAV[2], NAV[3]]; // Dashboard, Portfolio, Articles, Lead Analytics
 
 const isActive = (pathname, item) => (item.exact ? pathname === item.href : pathname === item.href || pathname.startsWith(item.href + "/"));
 

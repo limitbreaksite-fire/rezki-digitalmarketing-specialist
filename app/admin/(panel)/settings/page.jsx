@@ -69,6 +69,7 @@ export default function SettingsPage() {
           <div className="field span2"><label htmlFor="st">Tagline</label><input id="st" value={s.tagline} onChange={set("tagline")} /></div>
           <div className="field"><label htmlFor="sl">Lokasi</label><input id="sl" value={s.location} onChange={set("location")} /></div>
           <div className="field"><label htmlFor="se">Email kontak</label><input id="se" type="email" value={s.email} onChange={set("email")} /></div>
+          <div className="field"><label htmlFor="swa">Nomor WhatsApp (format 62812…)</label><input id="swa" inputMode="numeric" value={s.whatsapp || ""} onChange={set("whatsapp")} placeholder="62812xxxxxxx" /><small className="hint">Dipakai tombol “Lanjut via WhatsApp” setelah form lead terkirim.</small></div>
           <div className="field"><label htmlFor="sg">Bahasa situs</label><select id="sg" value={s.language} onChange={set("language")}><option value="id">Indonesia (id)</option><option value="en">English (en)</option></select></div>
         </div>
       </section>

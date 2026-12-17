@@ -105,6 +105,7 @@ export default function People({ items, corner = "rounded" }) {
       settle();
       const entering = k[0], leaving = k[v];
       gsap.set(t, { x: -step() });
+      gsap.set(leaving, { opacity: 1, pointerEvents: "none" });   // kartu yang keluar harus terlihat dulu, lalu fade-out
       gsap.set(entering, { opacity: 0, scale: 0.92, pointerEvents: "none" });
       gsap.timeline({ onComplete: () => { settle(); busy.current = false; } })
         .to(t, { x: 0, duration: d, ease: EASE }, 0)
