@@ -38,7 +38,7 @@ export async function PUT(request) {
     defaultMetaDescription: str(b.defaultMetaDescription, 320), authorName: str(b.authorName, 80), authorUrl: str(b.authorUrl, 200),
     location: str(b.location, 80), email: str(b.email, 120), whatsapp: str(b.whatsapp, 20).replace(/[^\d]/g, ""), language: b.language === "en" ? "en" : "id",
     defaultOgImage: str(b.defaultOgImage, 500) || "/og-default.png",
-    social: { linkedin: str(s.linkedin, 200), instagram: str(s.instagram, 200), youtube: str(s.youtube, 200), tiktok: str(s.tiktok, 200) },
+    social: { linkedin: str(s.linkedin, 200), instagram: str(s.instagram, 200), youtube: str(s.youtube, 200), tiktok: str(s.tiktok, 200), threads: str(s.threads, 200) },
     images: { heroPortrait: str(im.heroPortrait, 500), aboutHero: str(im.aboutHero, 500), ogImage: str(im.ogImage, 500) },
   });
   revalidateSite();

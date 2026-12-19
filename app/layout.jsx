@@ -1,6 +1,7 @@
 import { Anton, Inter, Mrs_Saint_Delafield } from "next/font/google";
 import "./globals.css";
 import { getSettings } from "@/lib/db";
+import { getLocale } from "@/lib/i18n";
 
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -26,9 +27,9 @@ export async function generateMetadata() {
 export const viewport = { themeColor: "#0a0a0c", width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }) {
-  const s = await getSettings();
+  const [s, locale] = await Promise.all([getSettings(), getLocale()]);
   return (
-    <html lang={s.language || "id"} className={`${anton.variable} ${inter.variable} ${sig.variable}`}>
+    <html lang={locale} className={`${anton.variable} ${inter.variable} ${sig.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('reveal-fallback')},4500)" }} />
       </head>

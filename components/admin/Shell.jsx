@@ -12,6 +12,8 @@ const NAV = [
   { href: "/admin/portfolio", label: "Portfolio", icon: "portfolio" },
   { href: "/admin/articles", label: "Articles", icon: "articles", sub: [{ href: "/admin/articles", label: "All Articles", exact: true }, { href: "/admin/articles/new", label: "Add New" }] },
   { href: "/admin/leads", label: "Lead Analytics", icon: "users", sub: [{ href: "/admin/leads", label: "Analytics", exact: true }, { href: "/admin/leads/data", label: "Data Leads" }] },
+  { href: "/admin/experience", label: "Experience", icon: "bolt" },
+  { href: "/admin/appearance", label: "Tampilan", icon: "image" },
   { href: "/admin/media", label: "Media Library", icon: "media" },
   { href: "/admin/settings", label: "Settings", icon: "settings" },
 ];

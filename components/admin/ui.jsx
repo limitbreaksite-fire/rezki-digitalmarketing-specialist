@@ -41,8 +41,8 @@ export function AdminProviders({ children }) {
             <Modal onClose={() => close(false)} title={confirmState.title || "Konfirmasi"} size="sm">
               <p className="muted">{confirmState.message}</p>
               <div className="modal-actions">
-                <button className="abtn ghost" onClick={() => close(false)}>Batal</button>
-                <button className={`abtn ${confirmState.danger ? "danger" : "primary"}`} onClick={() => close(true)}>{confirmState.confirmLabel || "Ya, lanjutkan"}</button>
+                <button type="button" className="abtn ghost" onClick={() => close(false)}>Batal</button>
+                <button type="button" className={`abtn ${confirmState.danger ? "danger" : "primary"}`} onClick={() => close(true)}>{confirmState.confirmLabel || "Ya, lanjutkan"}</button>
               </div>
             </Modal>
           )}
@@ -67,7 +67,7 @@ export function Modal({ title, onClose, children, size = "md", footer }) {
     <motion.div className="modal-back" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => e.target === e.currentTarget && onClose?.()}>
       <motion.div ref={ref} className={`modal modal-${size}`} role="dialog" aria-modal="true" aria-label={title}
         initial={{ opacity: 0, y: 30, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20, scale: 0.98 }} transition={{ type: "spring", stiffness: 300, damping: 30 }}>
-        <div className="modal-head"><h3>{title}</h3><button className="icon-btn" onClick={onClose} aria-label="Tutup"><AIcon name="close" /></button></div>
+        <div className="modal-head"><h3>{title}</h3><button type="button" className="icon-btn" onClick={onClose} aria-label="Tutup"><AIcon name="close" /></button></div>
         <div className="modal-body">{children}</div>
         {footer && <div className="modal-foot">{footer}</div>}
       </motion.div>

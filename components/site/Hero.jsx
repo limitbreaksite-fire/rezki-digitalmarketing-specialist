@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Art from "./Art";
 import Icon from "./Icon";
 import RotatingWord from "./RotatingWord";
+import { useT } from "./I18n";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -35,6 +36,7 @@ const LINE = {
 };
 
 export default function Hero({ slides, headlines, sub, meta }) {
+  const T = useT();
   const root = useRef(null);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -78,7 +80,7 @@ export default function Hero({ slides, headlines, sub, meta }) {
   }, { scope: root });
 
   return (
-    <section className="hero" ref={root} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} aria-roledescription="carousel" aria-label="Kategori karya">
+    <section className="hero" ref={root} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} aria-roledescription="carousel" aria-label={T.hero.carousel}>
       <div className="hero-bg" aria-hidden="true">
         {slides.map((s, i) => (
           <div key={s.id} className={`hero-slide ${i === active ? "is-active" : ""}`}>
@@ -112,12 +114,12 @@ export default function Hero({ slides, headlines, sub, meta }) {
           <p className="hero-sub hero-fade">{sub}</p>
           <div className="hero-fade">
             <a href="#selected-edits" className="btn btn-outline" onClick={(e) => { e.preventDefault(); window.__lenis ? window.__lenis.scrollTo("#selected-edits", { offset: -20 }) : document.getElementById("selected-edits")?.scrollIntoView({ behavior: "smooth" }); }}>
-              EXPLORE WORK <Icon name="arrowDown" size={14} />
+              {T.hero.explore} <Icon name="arrowDown" size={14} />
             </a>
           </div>
         </div>
 
-        <ol className="hero-index" aria-label="Pilih kategori">
+        <ol className="hero-index" aria-label={T.hero.pick}>
           {slides.map((s, i) => (
             <li key={s.id}>
               <button type="button" className={i === active ? "is-active" : ""} onClick={() => setActive(i)} aria-current={i === active}>

@@ -163,8 +163,8 @@ export default function SettingsPage() {
 
       <section className="card"><h2 className="card-title">Media sosial</h2>
         <div className="form-grid">
-          {["linkedin", "instagram", "youtube", "tiktok"].map((k) => (
-            <div className="field" key={k}><label htmlFor={`so-${k}`}>{k[0].toUpperCase() + k.slice(1)}</label><input id={`so-${k}`} value={s.social[k]} onChange={nest("social", k)} placeholder="https://…" /></div>
+          {["linkedin", "instagram", "tiktok", "threads", "youtube"].map((k) => (
+            <div className="field" key={k}><label htmlFor={`so-${k}`}>{k[0].toUpperCase() + k.slice(1)}</label><input id={`so-${k}`} value={s.social[k] || ""} onChange={nest("social", k)} placeholder="https://…" /></div>
           ))}
         </div>
       </section>

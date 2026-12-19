@@ -52,7 +52,7 @@ export default function MediaPicker({ type = "image", onSelect, onClose, title }
       <div className={`dropzone ${drag ? "drag" : ""}`} onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={(e) => { e.preventDefault(); setDrag(false); upload([...e.dataTransfer.files]); }}>
         <AIcon name="upload" size={22} />
         <div><b>Seret & lepas file ke sini</b><small>{type === "video" ? "MP4 / WEBM" : "JPG, PNG, WEBP, GIF, AVIF"} — maks. 100MB</small></div>
-        <button className="abtn primary sm" onClick={() => input.current?.click()} disabled={busy}>{busy ? <Spinner size={14} /> : "Unggah"}</button>
+        <button type="button" className="abtn primary sm" onClick={() => input.current?.click()} disabled={busy}>{busy ? <Spinner size={14} /> : "Unggah"}</button>
         <input ref={input} type="file" accept={accept} multiple hidden onChange={(e) => { upload([...e.target.files]); e.target.value = ""; }} />
       </div>
       {!items ? <div className="center-pad"><Spinner size={26} /></div> : list.length === 0 ? <p className="muted center-pad">Belum ada {type === "video" ? "video" : "gambar"} di library.</p> : (
